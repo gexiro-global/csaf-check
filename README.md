@@ -49,8 +49,8 @@ and swallowing real failures along with the boring ones.
 pip install csaf-check
 ```
 
-That gives you the Python API and CLI. For actual validation you also need Node.js and the
-validator library:
+That gives you the Python API and CLI. For actual validation you also need Node.js (`>= 22.19`,
+LTS Node 24 recommended for `@secvisogram/csaf-validator-lib` 4.x) and the validator library:
 
 ```bash
 npm install @secvisogram/csaf-validator-lib
