@@ -7,7 +7,7 @@ import json
 import sys
 from typing import List, Optional
 
-from .validator import validate, validator_available
+from .validator import validate
 
 
 def build_parser() -> argparse.ArgumentParser:

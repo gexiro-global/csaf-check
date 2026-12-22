@@ -103,7 +103,10 @@ def _conclusive(document):
 
 @pytest.mark.skipif(
     _conclusive({"document": {}}) is None,
-    reason="@secvisogram/csaf-validator-lib is not installed; the CI job that installs it covers this",
+    reason=(
+        "@secvisogram/csaf-validator-lib is not installed; "
+        "the CI job that installs it covers this"
+    ),
 )
 def test_real_validator_reaches_a_verdict_both_ways():
     """Exercise the actual validation path end to end.

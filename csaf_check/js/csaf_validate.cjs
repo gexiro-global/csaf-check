@@ -15,7 +15,7 @@
 // {available:false} instead of throwing - a missing or renamed dependency should downgrade the
 // caller's quality gate, not break it.
 //
-// Verified against @secvisogram/csaf-validator-lib 2.1.1.
+// Verified against @secvisogram/csaf-validator-lib 2.1.1 and 4.0.1.
 
 const fs = require('fs');
 const path = require('path');
