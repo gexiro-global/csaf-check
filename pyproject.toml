@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68,<77", "wheel>=0.41,<1"]
+requires = ["setuptools>=68,<85", "wheel>=0.41,<1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -33,10 +33,17 @@ Repository = "https://github.com/gexiro-global/csaf-check"
 csaf-check = "csaf_check.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "build>=1,<2"]
+dev = ["pytest>=8,<10", "build>=1,<2", "ruff>=0.8,<1"]
 
 [tool.setuptools.packages.find]
 include = ["csaf_check*"]
 
 [tool.setuptools.package-data]
 csaf_check = ["js/*.cjs", "py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "RUF001", "RUF002", "RUF003"]
