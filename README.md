@@ -8,7 +8,7 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/gexiro-global/csaf-check/badge)](https://scorecard.dev/viewer/?uri=github.com/gexiro-global/csaf-check)
 [Security and trust evidence](docs/SECURITY-TRUST.md) documents the project's policies and automated checks. No certification or badge level is claimed.
 
-Validate CSAF 2.0 advisories from Python, using the same validator Secvisogram runs — and get an
+Validate CSAF 2.0 advisories from Python, using the same validator Secvisogram runs, and get an
 honest answer when that validator is not installed.
 
 ## The problem
@@ -17,7 +17,7 @@ If you publish security advisories as CSAF, you want schema validation in your r
 not in a browser tab at the end. The authoritative implementation of the CSAF 2.0 mandatory tests
 is [`@secvisogram/csaf-validator-lib`](https://github.com/secvisogram/csaf-validator-lib), which is
 JavaScript. Reimplementing the schema in Python means maintaining a second, subtly different
-opinion about what "valid" means — and yours will be the wrong one.
+opinion about what "valid" means; yours will be the wrong one.
 
 So this package does not reimplement anything. It bridges to the real validator and handles the
 part that is annoying to get right: **what happens when the validator is not there.**
@@ -39,7 +39,7 @@ result.note        # why there is no verdict, when there isn't
 result.conclusive  # available and a verdict exists
 ```
 
-This matters because the alternative — a validator that throws on a missing optional dependency —
+This matters because the alternative (a validator that throws on a missing optional dependency)
 turns a quality gate into a hard dependency, and every caller ends up wrapping it in `try/except`
 and swallowing real failures along with the boring ones.
 
@@ -62,8 +62,12 @@ do not break. Strict handling is an explicit opt-in: add `--require-validator` t
 unavailability exit `3`.
 
 The validator is found either next to the installed package or under `node_modules` in your current
-working directory, so running `npm install` in your own project directory is enough — you do not
+working directory, so running `npm install` in your own project directory is enough; you do not
 have to install it into `site-packages`. `NODE_PATH` is honoured as well.
+
+**Trust boundary:** `csaf-check` executes `node` from `PATH` and loads the validator through
+`NODE_PATH` or local `node_modules`. Run it only with a trusted `PATH` and a clean Node
+environment; see [SECURITY.md](SECURITY.md) for the threat model.
 
 ## CLI
 
@@ -74,8 +78,8 @@ csaf-check - < examples/advisory-minimal.json                  # stdin
 csaf-check examples/advisory-minimal.json --require-validator  # fail if no verdict is possible
 ```
 
-Exit codes: `0` valid (or inconclusive without `--require-validator`) — `1` invalid —
-`2` unreadable or malformed input — `3` no verdict possible and `--require-validator` was set.
+Exit codes: `0` valid (or inconclusive without `--require-validator`); `1` invalid;
+`2` unreadable or malformed input; `3` no verdict possible and `--require-validator` was set.
 
 ## Python API
 
@@ -119,7 +123,7 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-The suite runs without Node.js on purpose — the degradation path is the part most likely to rot.
+The suite runs without Node.js on purpose; the degradation path is the part most likely to rot.
 
 ## License
 
